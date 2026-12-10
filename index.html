@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://yoursupport.co.kr/">
   <meta property="og:image" content="https://yoursupport.co.kr/assets/img/og.jpg">
   <link rel="canonical" href="https://yoursupport.co.kr/">
-  <!-- 오픈 전까지 검색엔진 노출을 막아 둠 (코치 정보가 가상이라). 실제 정보로 바꾼 뒤 이 줄과 아래 줄을 지우면 됨 -->
+  <!-- 오픈 전까지 검색엔진 노출을 막아 둠 (과정·연락처 등 확정 전 내용이 남아 있어서). 모두 확정한 뒤 이 줄과 아래 줄을 지우면 됨 -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
@@ -283,21 +283,76 @@
 
     <!-- 코치 -->
     <section class="coach section" id="coach" aria-labelledby="coach-title">
-      <div class="wrap coach-grid">
-        <figure class="coach-photo has-photo">
-          <img src="assets/img/coach.webp" alt="환하게 웃고 있는 한서윤 코치" width="840" height="1050" loading="lazy" decoding="async">
-        </figure>
-        <div class="coach-body">
+      <div class="wrap">
+        <div class="section-head">
           <h2 id="coach-title" class="h2">함께할 코치</h2>
-          <p class="coach-quote"><span>“답을 아는 사람보다, 끝까지 함께 묻는 사람이고 <span class="nw">싶습니다.”</span></span></p>
-          <p class="coach-name">— <span><span class="nw">한서윤</span></span> 코치</p>
-          <p class="coach-text"><span>처음 만남부터 마지막 만남까지 한 코치가 <span class="nw">맡습니다.</span></span> 지난 이야기를 다시 설명하지 않아도 되도록, 만남마다 나눈 말을 기록으로 이어 갑니다.</p>
-          <dl class="coach-record">
-            <div><dt>자격</dt><dd>한국코치협회 인증 전문코치(KPC)<br>상담심리사 2급 (한국상담심리학회)</dd></div>
-            <div><dt>경력</dt><dd>대학 학생상담센터 진로코칭 5년<br>20·30대 1:1 라이프코칭 누적 1,200시간</dd></div>
-            <div><dt>코칭 분야</dt><dd>청년 자기이해 · 관계 · 진로</dd></div>
-          </dl>
+          <p class="lede">처음 만남부터 마지막 만남까지 한 코치가 맡습니다. 지난 이야기를 다시 설명하지 않아도 되도록, 만남마다 나눈 말을 기록으로 이어 갑니다.</p>
         </div>
+        <!-- 코치 명단: 한 사람이 <li class="coach-item"> 하나. 자격·경력은 한 줄에 하나씩.
+             사람 수가 바뀌면 <li class="coach-item">…</li> 덩어리를 통째로 복사하거나 지우면 됨 -->
+        <ul class="coach-list">
+          <li class="coach-item">
+            <h3 class="coach-item-name">황주원 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>한국코치협회 인증 전문코치(KPC)</li>
+              <li>청소년상담사 2급</li>
+              <li>사회복지사 2급</li>
+              <li>미술심리상담사 2급</li>
+              <li>학생상담센터 진로코칭 5년</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">성문기 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>전문상담사 1급</li>
+              <li>정신건강증진상담사</li>
+              <li>가족상담사 1급</li>
+              <li>사회복지사 2급</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">안지윤 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>전문상담사 2급</li>
+              <li>청소년상담사 2급</li>
+              <li>사회복지사 2급</li>
+              <li>놀이심리상담사 1급</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">정은비 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>상담심리사 2급</li>
+              <li>청소년상담사 2급</li>
+              <li>미술심리상담사 1급</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">김유현 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>청소년상담사 2급</li>
+              <li>상담심리사 2급</li>
+              <li>인지행동치료 1급</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">심규진 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>임상심리사 1급</li>
+              <li>청소년상담사 3급</li>
+              <li>MBTI 일반 강사</li>
+              <li>에니어그램 일반 강사</li>
+            </ul>
+          </li>
+          <li class="coach-item">
+            <h3 class="coach-item-name">한하연 <span>코치</span></h3>
+            <ul class="coach-item-career">
+              <li>청소년상담사 2급</li>
+              <li>청소년지도사 2급</li>
+              <li>도형심리상담사 1급</li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 

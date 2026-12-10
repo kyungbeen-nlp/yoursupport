@@ -103,36 +103,74 @@
   window.addEventListener('resize', updateJourney);
   updateJourney();
 
-  /* ───────── 숫자 카드: 한 번 올라가기 */
-  const counts = Array.from(document.querySelectorAll('.count'));
-  if (counts.length && !reduce && 'IntersectionObserver' in window) {
-    counts.forEach((c) => { c.textContent = '0'; });
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      const t0 = performance.now(), dur = 1400;
-      const run = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        const e = 1 - Math.pow(2, -10 * k);
-        counts.forEach((c) => { c.textContent = String(Math.round(+c.dataset.to * (k >= 1 ? 1 : e))); });
-        if (k < 1) requestAnimationFrame(run);
+  /* ───────── 네 계단: 보이면 블록이 한 칸씩 솟고, 점이 1→4로 뛰어오름 */
+  const stairs = document.querySelector('.stairs');
+  if (stairs) {
+    const items = Array.from(stairs.querySelectorAll('.stair'));
+    const blocks = items.map((li) => li.querySelector('.stair-block'));
+    const dot = document.createElement('span');
+    dot.className = 'stair-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    stairs.appendChild(dot);
+    const spot = (i) => {
+      const s = stairs.getBoundingClientRect(), b = blocks[i].getBoundingClientRect();
+      return [b.left - s.left + b.width / 2, b.top - s.top];
+    };
+    const at = ([x, y]) => `translate(${x}px, ${y}px)`;
+    const place = (i) => { dot.style.transform = at(spot(i)); };
+    let done = false;
+    const finish = () => {
+      items.forEach((li) => li.classList.add('is-on'));
+      place(items.length - 1);
+      dot.classList.add('is-in');
+      stairs.classList.add('is-done');
+      done = true;
+    };
+    if (reduce || !('IntersectionObserver' in window) || !dot.animate) {
+      finish();
+    } else {
+      stairs.classList.add('is-armed');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const climb = async () => {
+        items[0].classList.add('is-on');
+        await wait(500);
+        place(0);
+        dot.classList.add('is-in');
+        for (let i = 1; i < items.length; i++) {
+          await wait(260);
+          items[i].classList.add('is-on');
+          await wait(380);
+          const a = spot(i - 1), b = spot(i);
+          const apex = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 30];   /* 윗칸 글 아래 여백 안에서만 뜀 */
+          const hop = dot.animate([
+            { transform: at(a), easing: 'cubic-bezier(0.2, 0.6, 0.4, 1)' },
+            { transform: at(apex), offset: 0.5, easing: 'cubic-bezier(0.6, 0, 0.8, 0.4)' },
+            { transform: at(b) },
+          ], { duration: 520, fill: 'forwards' });
+          await hop.finished;
+          place(i);
+          hop.cancel();
+        }
+        finish();
       };
-      requestAnimationFrame(run);
-    }, { threshold: 0.4 });
-    io.observe(document.querySelector('.stats'));
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        climb();
+      }, { threshold: 0.45 });
+      io.observe(stairs);
+    }
+    window.addEventListener('resize', () => { if (done) place(items.length - 1); });
   }
 
   /* ───────── 이런 밤이 잦다면: 표시한 항목을 신청서에 미리 적어 둠 */
   const checks = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
-  const note = document.querySelector('.nights-note');
   const concern = document.getElementById('f-concern');
-  const defaultNote = note ? note.textContent : '';
   let concernTouched = false;
   let lastPrefill = '';
   if (concern) concern.addEventListener('input', () => { concernTouched = concern.value !== lastPrefill; });
   checks.forEach((c) => c.addEventListener('change', () => {
     const picked = checks.filter((x) => x.checked).map((x) => x.dataset.text);
-    if (note) note.textContent = picked.length ? `표시한 ${picked.length}가지는 아래 신청서에 미리 적어 둘게요.` : defaultNote;
     if (concern && !concernTouched) {
       lastPrefill = picked.length ? picked.map((t) => `· ${t}`).join('\n') + '\n' : '';
       concern.value = lastPrefill;

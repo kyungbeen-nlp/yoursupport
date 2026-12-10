@@ -260,58 +260,57 @@
       </div>
     </section>
 
-    <!-- 숫자 카드 -->
-    <section class="numbers section" aria-labelledby="numbers-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="numbers-title" class="h2">한 사람에게,<br>충분히 오래</h2>
-          <p class="lede">한두 번의 대화로는 새 기준이 생활에 붙지 않습니다. 짧은 위로 대신 긴 호흡으로 함께합니다.</p>
-        </div>
-        <ul class="stats">
-          <li class="stat">
-            <p class="stat-label">최소 코칭 기간</p>
-            <p class="stat-value"><span class="count" data-to="12">12</span><span class="unit"><span class="nw">주</span></span></p>
-            <svg class="stat-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 11h20M9 3v5M19 3v5"/></svg>
-          </li>
-          <li class="stat">
-            <p class="stat-label">한 주의 만남</p>
-            <p class="stat-value"><span class="count" data-to="3">3</span><span class="unit"><span class="nw">회</span></span></p>
-            <svg class="stat-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 12a8 8 0 0 1 14-4.5M22 16a8 8 0 0 1-14 4.5"/><path d="M20 3v5h-5M8 25v-5h5"/></svg>
-          </li>
-          <li class="stat">
-            <p class="stat-label">전체 만남</p>
-            <p class="stat-value"><span class="count" data-to="36">36</span><span class="unit"><span class="nw">번</span></span></p>
-            <svg class="stat-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="21" cy="7" r="2"/><circle cx="7" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="21" cy="14" r="2"/><circle cx="7" cy="21" r="2"/><circle cx="14" cy="21" r="2"/><circle cx="21" cy="21" r="2"/></svg>
-          </li>
-          <li class="stat">
-            <p class="stat-label">처음부터 끝까지</p>
-            <p class="stat-value"><span class="count-static">1:1</span></p>
-            <svg class="stat-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="19" cy="9" r="3.5"/><path d="M3 23c0-3.5 2.7-6 6-6s6 2.5 6 6M13 23c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 진행 방식 -->
+    <!-- 진행 방식: 네 계단 (보이면 1→4로 한 칸씩 오름, main.js) -->
     <section class="process section" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="process-title" class="h2">한 번의 만남은<br>이렇게 흘러갑니다</h2>
-          <p class="lede">매번 같은 흐름으로 만나기 때문에, 무엇을 이야기할지 미리 정리해 오지 않아도 됩니다.</p>
+          <h2 id="process-title" class="h2">한 계단씩,<br>함께 오릅니다</h2>
+          <p class="lede">문제를 진단하는 데서 시작해 나아갈 방향을 세우기까지, 네 단계를 차례로 밟아 갑니다.</p>
         </div>
-        <ol class="flow">
-          <li><span class="flow-num">1</span><h3>체크인</h3><p>지난 만남 뒤로 달라진 것과 해 본 숙제를 함께 봅니다.</p></li>
-          <li><span class="flow-num">2</span><h3>깊은 대화</h3><p>그날 가장 무거운 주제 하나를 질문으로 풀어 갑니다.</p></li>
-          <li><span class="flow-num">3</span><h3>정리와 숙제</h3><p>오늘 찾은 말을 한 줄로 적고, 다음 만남까지 해 볼 일을 정합니다.</p></li>
+        <ol class="stairs">
+          <li class="stair">
+            <div class="stair-copy">
+              <h3><span class="stair-copy-num" aria-hidden="true">1</span>문제 진단</h3>
+              <p>지금 나를 가장 힘들게 하는 문제가 무엇인지, 이야기를 들으며 함께 짚어 냅니다.</p>
+            </div>
+            <div class="stair-block" aria-hidden="true"><span class="stair-num">1</span></div>
+          </li>
+          <li class="stair">
+            <div class="stair-copy">
+              <h3><span class="stair-copy-num" aria-hidden="true">2</span>초점 설정</h3>
+              <p>여러 고민 가운데 무엇부터 다룰지, 한 사람에게 맞는 초점을 정합니다.</p>
+            </div>
+            <div class="stair-block" aria-hidden="true"><span class="stair-num">2</span></div>
+          </li>
+          <li class="stair">
+            <div class="stair-copy">
+              <h3><span class="stair-copy-num" aria-hidden="true">3</span>자신 탐구 이해</h3>
+              <p>감정과 생각, 반복되는 패턴을 들여다보며 나를 깊이 이해합니다.</p>
+            </div>
+            <div class="stair-block" aria-hidden="true"><span class="stair-num">3</span></div>
+          </li>
+          <li class="stair">
+            <div class="stair-copy">
+              <h3><span class="stair-copy-num" aria-hidden="true">4</span>방향 설정</h3>
+              <p>이해한 나를 바탕으로 나아갈 방향을 정하고, 실제로 움직일 계획을 세웁니다.</p>
+            </div>
+            <div class="stair-block" aria-hidden="true"><span class="stair-num">4</span></div>
+          </li>
         </ol>
+
+        <dl class="plan-facts">
+          <div><dt>만남 횟수</dt><dd class="fact-value">12 · 24 · 36회</dd><dd class="fact-note">최소 12회부터, 목표에 맞춰 과정을 고릅니다.</dd></div>
+          <div><dt>만남 빈도</dt><dd class="fact-value">한 주 2~3회</dd><dd class="fact-note">흐름이 끊기지 않도록 촘촘하게 만납니다.</dd></div>
+          <div><dt>초점 설정</dt><dd class="fact-value">한 사람에게 맞게</dd><dd class="fact-note">같은 고민이라도 사람마다 초점이 다릅니다. 나에게 맞는 초점을 함께 정합니다.</dd></div>
+        </dl>
 
         <div class="panels">
           <div class="panel">
             <h3 class="panel-title">프로그램</h3>
             <dl class="rows">
-              <div class="row"><dt>기본</dt><dd><span>12주. 자기이해와 가치관을 중심으로 나만의 기준을 <span class="nw">세웁니다.</span></span></dd><dd class="aside">비용은 상담 때 안내</dd></div>
-              <div class="row"><dt>심화</dt><dd><span>기본 과정 뒤 12주. 관계와 진로로 넓혀 실제 선택에 <span class="nw">적용합니다.</span></span></dd><dd class="aside">비용은 상담 때 안내</dd></div>
-              <div class="row"><dt>멤버십</dt><dd><span>과정을 마친 뒤 한 달에 한 번, 세운 기준이 잘 지켜지는지 함께 <span class="nw">점검합니다.</span></span></dd><dd class="aside">비용은 상담 때 안내</dd></div>
+              <div class="row"><dt>기본</dt><dd>12회. 자기 이해와 가치관을 알아 갑니다.</dd><dd class="aside">비용은 상담 때 안내</dd></div>
+              <div class="row"><dt>심화</dt><dd>24회 · 36회. 앞으로 나아갈 방향에 대한 초점을 설정하고, 실천과 변화를 만들어 갑니다.</dd><dd class="aside">비용은 상담 때 안내</dd></div>
+              <div class="row"><dt>멤버십</dt><dd>1년. 정해진 방향에 맞게 나아갈 수 있도록 꾸준한 피드백과 교육을 제공합니다.</dd><dd class="aside">비용은 상담 때 안내</dd></div>
             </dl>
           </div>
           <div class="panel">

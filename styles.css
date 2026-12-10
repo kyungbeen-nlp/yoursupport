@@ -337,34 +337,50 @@ button { font: inherit; }
 .js .journey-scale { margin-top: 8px; }
 .journey.no-webgl .journey-canvas { display: none; }
 
-/* ───────── 숫자 카드 */
-.numbers { background: var(--soft); }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.stat {
-  position: relative; min-height: 232px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 28px 28px 30px; border-radius: var(--radius);
-  background: #fff; box-shadow: var(--shadow);
-  transition: transform 0.4s var(--ease-expo), box-shadow 0.4s;
+/* ───────── 진행 방식: 네 계단 */
+/* 넓은 화면: 칸마다 글 → 블록. 블록 높이가 한 칸씩 높아져 계단이 되고, 글도 같이 올라감 */
+.stairs { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-bottom: 72px; }
+.stair { display: flex; flex-direction: column; justify-content: flex-end; }
+.stair-copy { padding: 0 28px 40px 22px; }
+.stair-copy h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; margin-bottom: 10px; }
+.stair-copy p { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); max-width: 19em; }
+.stair-copy-num { display: none; }
+.stair-block {
+  --h: 64px;
+  position: relative; height: calc(var(--h) * var(--n)); padding: 16px 22px;
+  background: var(--fill); box-shadow: inset 0 2px 0 var(--ink);
+  transform-origin: 50% 100%;
 }
-.stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-hi); }
-.stat-label { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-.stat-value { font-size: 68px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.stat-value .unit { margin-left: 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-2); }
-.stat-icon { position: absolute; right: 26px; bottom: 30px; width: 30px; height: 30px; fill: none; stroke: var(--accent-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.stair:nth-child(1) .stair-block { --n: 1; --fill: #F2F1ED; border-top-left-radius: 12px; }
+.stair:nth-child(2) .stair-block { --n: 2; --fill: #EBEAE5; }
+.stair:nth-child(3) .stair-block { --n: 3; --fill: #E3E2DC; }
+.stair:nth-child(4) .stair-block { --n: 4; --fill: #FFE6DA; border-top-right-radius: 12px; }   /* 도착 칸만 옅은 주황 */
+.stair-num { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: rgba(18, 19, 22, 0.2); font-variant-numeric: tabular-nums; }
+.stair:nth-child(4) .stair-num { color: var(--accent-ink); }
+.stair-dot {                          /* 계단을 오르는 점: 밑면 가운데가 디딤판에 닿도록 */
+  position: absolute; left: -9px; top: -18px; z-index: 2;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px #fff;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.stair-dot.is-in { opacity: 1; }
+.stairs.is-done .stair-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--accent); animation: stair-ring 1.4s ease-out 2;
+}
+@keyframes stair-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+/* 등장: JS가 보이는 순간을 잡았을 때만 숨겼다가 한 칸씩 */
+.stairs.is-armed .stair:not(.is-on) .stair-block { transform: scaleY(0); }
+.stairs.is-armed .stair:not(.is-on) .stair-copy { opacity: 0; transform: translateY(14px); }
+.stair-block { transition: transform 0.65s var(--ease-expo); }
+.stair-copy { transition: opacity 0.5s 0.15s, transform 0.7s 0.15s var(--ease-expo); }
 
-/* ───────── 진행 방식 */
-.flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-bottom: 80px; }
-.flow::before { content: ""; position: absolute; left: 20px; right: 20%; top: 20px; height: 1px; background: var(--line-2); }
-.flow li { position: relative; }
-.flow-num {
-  position: relative; z-index: 1;
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--ink); color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 22px;
-  box-shadow: 0 0 0 8px #fff;
-}
-.flow h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
-.flow p { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); max-width: 22em; }
+.plan-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 80px; }
+.plan-facts > div { padding-top: 22px; border-top: 1px solid var(--line-2); }
+.plan-facts dt { font-size: 14.5px; font-weight: 600; color: var(--ink-3); }
+.fact-value { margin: 8px 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.fact-note { font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 24em; }
+
 .panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .panel { padding: 38px 36px; border-radius: var(--radius); background: var(--soft); }
 .panel-title { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 18px; }
@@ -475,14 +491,19 @@ summary:hover .pm { border-color: var(--ink); }
   .hero-logo { width: 400px; }
   .menu ul { gap: 28px; }
   .h2 { font-size: 40px; }
-  .stat-value { font-size: 56px; }
 }
 
 @media (max-width: 1024px) {
   .section-head, .nights-grid, .faq-grid, .apply-grid, .panels, .coach-list { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .coach-list { gap: 0; }
   .section-head { margin-bottom: 40px; }
-  .cards, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stair-block { --h: 52px; }
+  .stair-copy { padding: 0 18px 30px 18px; }
+  .stair-block { padding: 14px 18px; }
+  .stair-copy h3 { font-size: 20px; }
+  .plan-facts { gap: 0 24px; }
+  .fact-value { font-size: 26px; }
   .faq-head { position: static; }
 }
 
@@ -531,17 +552,27 @@ summary:hover .pm { border-color: var(--ink); }
   .jstep h3 { font-size: 22px; }
   .jstep p { font-size: 15.5px; }
 
-  .stats { gap: 12px; }
-  .stat { min-height: 176px; padding: 22px 20px 24px; }
-  .stat-label { font-size: 15px; }
-  .stat-value { font-size: 44px; }
-  .stat-value .unit { font-size: 17px; }
-  .stat-icon { right: 18px; bottom: 22px; width: 24px; height: 24px; }
-
-  .flow { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 56px; }
-  .flow::before { left: 20px; right: auto; top: 20px; bottom: 20px; width: 1px; height: auto; }
-  .flow li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; }
-  .flow-num { grid-row: span 2; margin-bottom: 0; }
+  /* 휴대폰: 위에 계단 그림(4칸), 아래에 단계 설명을 차례로 */
+  .stairs { margin-bottom: 56px; }
+  .stair { display: contents; }
+  .stair-block { --h: 34px; grid-row: 1; align-self: end; padding: 10px 12px; margin-bottom: 26px; }
+  .stair:nth-child(1) .stair-block { grid-column: 1; }
+  .stair:nth-child(2) .stair-block { grid-column: 2; }
+  .stair:nth-child(3) .stair-block { grid-column: 3; }
+  .stair:nth-child(4) .stair-block { grid-column: 4; }
+  .stair-num { font-size: 22px; }
+  .stair-copy { grid-column: 1 / -1; padding: 18px 0 20px; border-top: 1px solid var(--line-2); }
+  .stair:nth-child(1) .stair-copy { grid-row: 2; }
+  .stair:nth-child(2) .stair-copy { grid-row: 3; }
+  .stair:nth-child(3) .stair-copy { grid-row: 4; }
+  .stair:nth-child(4) .stair-copy { grid-row: 5; }
+  .stair-copy h3 { font-size: 19px; margin-bottom: 6px; }
+  .stair-copy p { font-size: 15px; max-width: none; }
+  .stair-copy-num { display: inline-block; min-width: 26px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .stair:nth-child(4) .stair-copy-num { color: var(--accent-ink); }
+  .plan-facts { grid-template-columns: minmax(0, 1fr); margin-bottom: 56px; }
+  .plan-facts > div { padding: 18px 0 20px; }
+  .fact-value { font-size: 24px; margin: 4px 0 6px; }
   .panel { padding: 28px 22px; }
   .rows .row { grid-template-columns: 60px minmax(0, 1fr); }
   .rows .aside { grid-column: 2; white-space: normal; }
@@ -566,5 +597,5 @@ summary:hover .pm { border-color: var(--ink); }
   .intro-logo { -webkit-mask-image: none; mask-image: none; }
   .js .hero-label, .js .hero-aside, .js .video-toggle { transform: none; opacity: 1; }
   .js .hero-logo { -webkit-mask-image: none; mask-image: none; }
-  .card img, .stat, .js .jstep, .box svg, .pm .v, .arrow { transition: none; }
+  .card img, .js .jstep, .box svg, .pm .v, .arrow, .stair-block, .stair-copy { transition: none; }
 }

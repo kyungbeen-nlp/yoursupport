@@ -184,7 +184,7 @@
     }
     const endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      setStatus('온라인 신청 접수는 곧 열립니다. 조금만 기다려 주세요.', 'notice');
+      setStatus('온라인 신청 접수는 곧 열립니다. 그동안은 대표번호(010-5585-0161)나 이메일(yoursupport.js@gmail.com)로 연락해 주세요.', 'notice');
       return;
     }
     submit.setAttribute('aria-busy', 'true'); submit.disabled = true; submit.textContent = '보내는 중…';

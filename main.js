@@ -68,7 +68,7 @@
     }
   }
 
-  /* ───────── 12주 과정: 스크롤 진행도 → 단계 (3D 점은 journey.js가 읽어 감) */
+  /* ───────── 상담 과정: 스크롤 진행도 → 단계 (3D 점은 journey.js가 읽어 감) */
   const journey = document.querySelector('.journey');
   const steps = journey ? Array.from(journey.querySelectorAll('.jstep')) : [];
   const dashes = journey ? Array.from(journey.querySelectorAll('.journey-scale li')) : [];

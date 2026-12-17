@@ -592,6 +592,95 @@ summary:hover .pm { border-color: var(--ink); }
   .footer-logo { width: 172px; }
 }
 
+/* ───────── 공지 팝업: 인트로의 종이 한 장이 첫 화면 위로 놓이고, 꼭 짚을 말에 주황 형광펜이 그어짐 */
+html.is-notice { overflow: hidden; }
+.notice {
+  position: fixed; inset: 0; z-index: 150;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 24px; border: 0;
+  display: none; place-items: center;
+  background: rgba(18, 19, 22, 0); color: var(--ink);
+  overscroll-behavior: contain;
+  transition: background-color 0.6s ease;
+}
+.notice[open] { display: grid; }
+.notice::backdrop { background: transparent; }
+.notice.is-in { background: rgba(18, 19, 22, 0.58); }
+.notice.is-out { transition-duration: 0.3s; }
+
+.notice-sheet {
+  position: relative; width: min(464px, 100%);
+  max-height: calc(100vh - 48px); max-height: calc(100svh - 48px); overflow-y: auto;
+  padding: 22px 32px 26px;
+  background: var(--paper); border-radius: 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 44px 90px -30px rgba(0, 0, 0, 0.62);
+  opacity: 0; transform: translateY(48px) rotate(-1.6deg); transform-origin: 40% 100%;
+  scrollbar-width: thin;
+}
+.notice-sheet:focus { outline: none; }
+.notice.is-in .notice-sheet { opacity: 1; transform: none; transition: opacity 0.45s ease, transform 1s var(--ease-expo); }
+.notice.is-out .notice-sheet { opacity: 0; transform: translateY(16px); transition: opacity 0.22s ease, transform 0.3s ease-in; }
+
+.notice-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 16px; margin-bottom: 26px;
+  box-shadow: inset 0 -2px 0 var(--ink);           /* 계단 디딤판과 같은 먹선 */
+}
+.notice-mark {
+  display: block; width: 74px; height: 39px; background: var(--logo-ink);
+  -webkit-mask: url("assets/img/logo-mark.webp") left center / contain no-repeat;
+          mask: url("assets/img/logo-mark.webp") left center / contain no-repeat;
+}
+.notice-x {
+  display: grid; place-items: center; width: 40px; height: 40px; margin-right: -10px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.notice-x:hover { background: rgba(20, 21, 28, 0.06); color: var(--ink); }
+.notice-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.notice-title { font-size: 26px; font-weight: 800; line-height: 1.38; letter-spacing: -0.035em; text-wrap: balance; margin-bottom: 14px; }
+.notice-body { font-size: 16.5px; line-height: 1.8; color: var(--ink-2); text-wrap: pretty; }
+.notice-body p + p, .notice-body p + ul, .notice-body ul + p { margin-top: 12px; }
+.notice-body strong {
+  font-weight: 700; color: var(--ink);
+  background: linear-gradient(rgba(255, 90, 31, 0.28), rgba(255, 90, 31, 0.28)) 0 88% / 0% 0.42em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.notice.is-in .notice-body strong { background-size: 100% 0.42em; transition: background-size 0.9s 0.6s cubic-bezier(0.55, 0.08, 0.3, 1); }
+.notice-body ul { display: grid; gap: 4px; }
+.notice-body li { position: relative; padding-left: 18px; }
+.notice-body li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.notice-sign { margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--ink-3); text-align: right; }
+
+.notice-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.notice-skip {
+  padding: 10px 0; border: 0; background: none; cursor: pointer;
+  font-size: 14.5px; font-weight: 600; color: var(--ink-2);
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.notice-skip:hover { color: var(--ink); text-decoration-color: currentColor; }
+.notice-ok { min-width: 124px; height: 48px; }
+
+@media (max-width: 560px) {
+  .notice { padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); place-items: end center; }
+  .notice-sheet { padding: 18px 22px 18px; border-radius: 20px; max-height: calc(100svh - 24px); transform: translateY(110%); }
+  .notice-head { margin-bottom: 22px; padding-bottom: 14px; }
+  .notice-mark { width: 66px; height: 35px; }
+  .notice-title { font-size: 22px; margin-bottom: 12px; }
+  .notice-body { font-size: 15.5px; line-height: 1.75; }
+  .notice-sign { margin-top: 16px; font-size: 13.5px; }
+  .notice-actions { margin-top: 20px; }
+  .notice-ok { min-width: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-sheet, .notice.is-out .notice-sheet { transform: none; }
+  .notice-body strong { background-size: 100% 0.42em; }
+  .notice.is-in .notice-body strong { transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .intro-logo { -webkit-mask-image: none; mask-image: none; }

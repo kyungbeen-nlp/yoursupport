@@ -510,6 +510,31 @@
     </div>
   </footer>
 
+  <!-- 공지 팝업: 인트로가 끝나고 첫 화면이 열린 뒤에 한 번 뜸.
+       문구는 제목(notice-title)과 본문(notice-body)만 바꾸면 됨. 강조할 말은 <strong>으로 감싸면 주황 밑줄.
+       내용을 바꿔서 '오늘 하루 보지 않기'를 누른 사람에게도 다시 보여 주려면 data-notice 값을 바꾸면 됨.
+       팝업을 끄려면 이 <dialog> 블록을 통째로 지우면 됨. -->
+  <dialog class="notice" data-notice="2026-12-17" aria-labelledby="notice-title" aria-describedby="notice-body">
+    <div class="notice-sheet" tabindex="-1" autofocus>
+      <div class="notice-head">
+        <span class="notice-mark" role="img" aria-label="Your Support"></span>
+        <button class="notice-x" type="button" data-close aria-label="공지 닫기">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+      <h2 class="notice-title" id="notice-title">여기에 공지 제목이 들어갑니다</h2>
+      <div class="notice-body" id="notice-body">
+        <p>여기에 안내 문구가 들어갑니다. 두세 줄 정도의 짧은 글이 가장 잘 읽힙니다. <strong>꼭 짚어 드리고 싶은 말</strong>은 이렇게 표시됩니다.</p>
+        <p>문단을 나누면 이렇게 이어집니다.</p>
+      </div>
+      <p class="notice-sign">유어서포트 코칭센터 드림</p>
+      <div class="notice-actions">
+        <button class="notice-skip" type="button" data-close="today">오늘 하루 보지 않기</button>
+        <button class="pill pill-dark notice-ok" type="button" data-close>확인</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="intro.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="main.js" defer></script>

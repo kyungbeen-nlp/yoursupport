@@ -1,5 +1,4 @@
 (() => {
-  const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.querySelector('.site-header');
   const headerH = () => header.getBoundingClientRect().height;
@@ -66,53 +65,6 @@
         if (e.isIntersecting) video.play().catch(() => {}); else video.pause();
       }).observe(video);
     }
-  }
-
-  /* ───────── 공지 팝업: 인트로가 끝나고 첫 화면이 자리 잡은 뒤 한 번.
-     이번 방문에서 이미 닫았거나 '오늘 하루 보지 않기'를 눌렀으면 띄우지 않음 */
-  const notice = document.querySelector('dialog.notice');
-  if (notice && typeof notice.showModal === 'function') {
-    const id = notice.dataset.notice || '1';
-    const kSeen = `ys-notice-seen:${id}`;
-    const kHide = `ys-notice-hide:${id}`;
-    const box = (name) => { try { return window[name]; } catch (e) { return null; } };
-    const ss = box('sessionStorage'), ls = box('localStorage');
-    const get = (s, k) => { try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
-    const set = (s, k, v) => { try { if (s) s.setItem(k, v); } catch (e) { /* 저장 못 해도 팝업은 그대로 */ } };
-    const skip = () => !!get(ss, kSeen) || Number(get(ls, kHide)) > Date.now();
-    let leaving = null;
-
-    const open = () => {
-      if (notice.open || skip()) return;
-      notice.showModal();
-      root.classList.add('is-notice');
-      if (lenis) lenis.stop();
-      requestAnimationFrame(() => requestAnimationFrame(() => notice.classList.add('is-in')));
-    };
-    const close = (today) => {
-      if (!notice.open || leaving) return;
-      set(ss, kSeen, '1');
-      if (today) { const t = new Date(); t.setHours(24, 0, 0, 0); set(ls, kHide, String(t.getTime())); }
-      notice.classList.remove('is-in');
-      notice.classList.add('is-out');
-      leaving = setTimeout(() => notice.close(), reduce ? 0 : 300);
-    };
-    notice.addEventListener('close', () => {      /* 버튼 · 바깥 · Esc 어느 쪽으로 닫혀도 정리 */
-      clearTimeout(leaving); leaving = null;
-      set(ss, kSeen, '1');
-      notice.classList.remove('is-in', 'is-out');
-      root.classList.remove('is-notice');
-      if (lenis && !introActive()) lenis.start();
-    });
-    notice.addEventListener('cancel', (e) => { e.preventDefault(); close(false); });
-    notice.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-close]');
-      if (b) close(b.dataset.close === 'today');
-      else if (e.target === notice) close(false);   /* 종이 바깥 어두운 곳 */
-    });
-
-    if (introActive()) window.addEventListener('ys:intro-end', () => setTimeout(open, reduce ? 400 : 1700), { once: true });
-    else setTimeout(open, reduce ? 300 : 900);
   }
 
   /* ───────── 상담 과정: 스크롤 진행도 → 단계 (3D 점은 journey.js가 읽어 감) */

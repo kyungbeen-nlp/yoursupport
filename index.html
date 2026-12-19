@@ -106,6 +106,7 @@
         <li><a href="#journey">상담 과정</a></li>
         <li><a href="#coach">코치</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#notice">공지사항</a></li>
       </ul>
     </nav>
     <a class="pill pill-accent nav-cta" href="#apply">상담 신청</a>
@@ -490,6 +491,23 @@
         </form>
       </div>
     </section>
+
+    <!-- 공지사항 -->
+    <section class="announcements section" id="notice" aria-labelledby="notice-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="notice-title">공지사항</h2>
+          <p class="lede">유어서포트에서 전해 드리는 안내입니다.</p>
+        </div>
+        <article class="announcement" aria-labelledby="notice-item-title">
+          <h3 id="notice-item-title">외부 사이비 및 종교단체에서의 무단 사칭을 금합니다</h3>
+          <div class="announcement-body">
+            <p>최근 개인 수익 창출을 목적으로 프로그램 자료를 도용해 포교에 사용한 정황이 발견되었습니다. 유어서포트는 해당 종교 단체와 관련이 없음을 알려드립니다.</p>
+            <p>무단 도용과 관련해서는 2차 피해를 방지하기 위해 법적 대응을 진행하고 있습니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -509,31 +527,6 @@
       <p class="footer-fine">© 2021 Your Support</p>
     </div>
   </footer>
-
-  <!-- 공지 팝업: 인트로가 끝나고 첫 화면이 열린 뒤에 한 번 뜸.
-       문구는 제목(notice-title)과 본문(notice-body)만 바꾸면 됨. 강조할 말은 <strong>으로 감싸면 주황 밑줄.
-       내용을 바꿔서 '오늘 하루 보지 않기'를 누른 사람에게도 다시 보여 주려면 data-notice 값을 바꾸면 됨.
-       팝업을 끄려면 이 <dialog> 블록을 통째로 지우면 됨. -->
-  <dialog class="notice" data-notice="2026-12-17-v2" aria-labelledby="notice-title" aria-describedby="notice-body">
-    <div class="notice-sheet" tabindex="-1" autofocus>
-      <div class="notice-head">
-        <span class="notice-mark" role="img" aria-label="Your Support"></span>
-        <button class="notice-x" type="button" data-close aria-label="공지 닫기">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-        </button>
-      </div>
-      <h2 class="notice-title" id="notice-title">동명이인 기관으로 인한 오해</h2>
-      <div class="notice-body" id="notice-body">
-        <p>최근 저희 회사에 대한 위장 포교 단체 의혹이 온라인상에 유포되고 있는 정황을 확인했습니다. 확인 결과, 저희와 이름이 같은 신천지 위장 단체가 존재합니다.</p>
-        <p>최초 유포자는 사실 관계를 확인하지 않은 채 이름이 같다는 이유로 저희 회사를 오해해 게시글을 작성한 것으로 파악했습니다. 또한 ‘사이비’, ‘신천지’, ‘JMS’ 등 자극적인 키워드를 이용해 블로그 방문자 수를 늘리는 등 수익을 창출하는 어뷰징 행위를 반복하고 있었습니다.</p>
-      </div>
-      <p class="notice-sign">유어서포트 코칭센터 드림</p>
-      <div class="notice-actions">
-        <button class="notice-skip" type="button" data-close="today">오늘 하루 보지 않기</button>
-        <button class="pill pill-dark notice-ok" type="button" data-close>확인</button>
-      </div>
-    </div>
-  </dialog>
 
   <script src="intro.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
